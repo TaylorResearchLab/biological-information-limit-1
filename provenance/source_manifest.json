@@ -357,6 +357,24 @@
       "git_blob": "c64c6e305544e0cdb03509c5dc39dd1db53b7257"
     },
     {
+      "path": "tools/compare_msn2_response_models.py",
+      "bytes": 3665,
+      "sha256": "0a6a42bb46dd2ef7de3c8b366a0aa7dd4bf977d92758d992446c1d2521162822",
+      "git_blob": "ad1d3d68be37bbbd1a2741a733da0598602e773d"
+    },
+    {
+      "path": "tools/compare_ribosome_stage_information.py",
+      "bytes": 3222,
+      "sha256": "d55f4b5478d95086135196bc6ede14eeb9910445e63c3903abf1f436dd98e9e7",
+      "git_blob": "f7b0711f0ec2cc96bb8bb0008d36b59f6624992a"
+    },
+    {
+      "path": "tools/plot_ribosome_figure9c.py",
+      "bytes": 4592,
+      "sha256": "42506c4f334d2a6384f73e6a5221b82f8390a4d0c5fab0c46f36bd1b6ee10904",
+      "git_blob": "f963ebc10112fb506199476a8ab53c53aa2c940f"
+    },
+    {
       "path": "tools/process_msn2_fluorescence.py",
       "bytes": 984,
       "sha256": "446504b6529702b5e298c6c6749d49cb0ed64258742eaeb3a79367ed84a06672",
