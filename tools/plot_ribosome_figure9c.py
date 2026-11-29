@@ -70,7 +70,7 @@ def render(outdir, manuscript_style=False):
                 lo, hi = values[case][metric]
                 ax.hlines(y, lo, hi, color=color, lw=3.2)
                 ax.vlines([lo, hi], y - .13, y + .13, color=color, lw=1.35)
-                row_text(-.04, y, "Wild type" if case == "WT" else r"$\it{rpsD}$",
+                row_text(-.04, y, "Wild type" if case == "WT" else r"$\it{rpsD12}$",
                          ha="right", fontsize=9.5)
                 row_text(1.36, y, f"{lo:.3f}–{hi:.3f}", ha="right", fontsize=9.5,
                          color=color)

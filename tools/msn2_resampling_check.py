@@ -96,5 +96,6 @@ def main():
     assert np.all((lower<do+1e-8)&(upper>do-1e-8))
     stats={"loss_independent":i0,"loss_shared":sh,"loss_schedule":sc,"gain_shared_vs_independent":i0-sh,"gain_schedule_vs_shared":sh-sc,"information_independent":di,"information_shared":ds,"information_paired":do,"compatible_lower":lower,"compatible_upper":upper}
     assert np.allclose([i0[0],sh[0],sc[0],di[0],ds[0],do[0]],[1.2917925,1.27837473,1.27815737,.0103652,.0121216,.0139335],atol=2e-6,rtol=0)
+    stats.update(paired_minus_independent=do-di, paired_minus_shared=do-ds, shared_minus_independent=ds-di)
     print(json.dumps({"replicates":args.resamples,"seed":args.seed,"values":{k:{"observed":v[0],"cell_resampling_percentiles":np.quantile(v[1:],[.025,.5,.975]).tolist()} for k,v in stats.items()}},indent=2))
 if __name__=="__main__": main()
