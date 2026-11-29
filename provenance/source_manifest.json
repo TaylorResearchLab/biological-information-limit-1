@@ -40,9 +40,9 @@
     },
     {
       "path": "METHODS_MAP.md",
-      "bytes": 2694,
-      "sha256": "64ace15626549474469dd2852a9ab810462d744fa8d65fb62e9ad2806ef949cd",
-      "git_blob": "4466450b2601d284a26a6d991acb1f20acb0b700"
+      "bytes": 3571,
+      "sha256": "c9a36c8ea4ed43d19e2871ec8e36369187ab0c3555654363176941ba070f2386",
+      "git_blob": "5f2828479026c6eb7f5100b8fa2502b5bf8f1ac3"
     },
     {
       "path": "README.md",
@@ -124,15 +124,15 @@
     },
     {
       "path": "docs/DATA_PROVENANCE.md",
-      "bytes": 5670,
-      "sha256": "45ba7211524c8e1e0ca845da90f06534c71d0ded46d1e555bcf3b47a98d7ec83",
-      "git_blob": "e7ae749fa01fba588ef39938494c9c3c4ba830be"
+      "bytes": 6046,
+      "sha256": "67cbc3786a4fcd04107097d199dfd9326497291b3d6d157ab2b50c5d8e5a96d5",
+      "git_blob": "379ef134c8b0f129aabea4eed8d14b841dcee741"
     },
     {
       "path": "docs/REPRODUCING.md",
-      "bytes": 2869,
-      "sha256": "847baf3cce407601d5468766bebf4095a88c6e0d809947f7cd7b183c79e38a03",
-      "git_blob": "a7353deae52d379f015ce9eef34dea205b88eaa4"
+      "bytes": 4569,
+      "sha256": "adb267de122c31a60795a0366da58ef16590d6ea456a2ee6508f21343fed989b",
+      "git_blob": "ae3aeaa2fa520ca6d993d493ba7d813288f4284e"
     },
     {
       "path": "examples/01_tcell_proofreading/README.md",
@@ -369,10 +369,28 @@
       "git_blob": "f7b0711f0ec2cc96bb8bb0008d36b59f6624992a"
     },
     {
+      "path": "tools/msn2_resampling_check.py",
+      "bytes": 5219,
+      "sha256": "3c0d689951a27d41cede3f1a7d64a977e43418cffa994fd445dbb59f3560703d",
+      "git_blob": "0b36fc456bcbe075955fcab0e9221dfd2794d5dc"
+    },
+    {
+      "path": "tools/plot_msn2_figure4.py",
+      "bytes": 2669,
+      "sha256": "42bc5874e87e421b0a060a6c1b887d7c4cb0006e2bfae1add9322a154b4c8a3e",
+      "git_blob": "eb3885a2647687a46bae7356f95923e50da400a8"
+    },
+    {
       "path": "tools/plot_ribosome_figure9c.py",
       "bytes": 4592,
       "sha256": "42506c4f334d2a6384f73e6a5221b82f8390a4d0c5fab0c46f36bd1b6ee10904",
       "git_blob": "f963ebc10112fb506199476a8ab53c53aa2c940f"
+    },
+    {
+      "path": "tools/plot_tcr_figure7.py",
+      "bytes": 1488,
+      "sha256": "ab4328aaa194f4f3e22ca5dbd83d48da2649d0c20775c5dabec0d51d2540ee1f",
+      "git_blob": "ebe593271c8d3df72d751c91ccf000d2957d4ac4"
     },
     {
       "path": "tools/process_msn2_fluorescence.py",

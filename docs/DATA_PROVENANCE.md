@@ -62,3 +62,7 @@ The recorded sensitivity result is [msn2_source_window_sensitivity.json](../prov
 ## Interpretation
 
 The analysis describes the supplied finite records with a fixed equal prior for each protocol pair. The source publication examines multilevel fluorescence and estimates information capacity. The present calculation evaluates binary responses and asks how separate versus paired measurements constrain information and discrimination accuracy. Bounds range over the specified compatible distributions. Population uncertainty depends on an additional sampling model and biological replication.
+
+## Source for the yeast response-model comparison and resampling
+
+The analysis reads the nested eLife Supplementary File 1 archive (Dryad DOI 10.5061/dryad.97vt8 is an alternate access point to the deposit). The exact extraction command and expected nested SHA-256 are in [Reproducing the paper](REPRODUCING.md#reproducing-the-response-model-and-stage-resolved-comparisons).

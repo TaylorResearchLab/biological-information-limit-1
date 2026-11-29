@@ -52,3 +52,21 @@ python tools/check_msn2_source_window.py \
 ```
 
 The committed sensitivity record validates the primary reconstruction against repository references with an absolute tolerance of `1e-6`. A repeated run writes canonical JSON and can be compared byte for byte when the pinned environment is used.
+### **Reproducing the response-model and stage-resolved comparisons**
+
+From the analysis repository root, create a new output directory. Download the outer eLife supplement archive and verify the identity of the analyzed nested archive:
+
+```sh
+mkdir -p runs/paper1-review
+curl -fL https://cdn.elifesciences.org/articles/06559/elife-06559-supp-v1.zip -o supplement.zip
+unzip -p supplement.zip elife_poa_e06559_Supplementary_File_1.zip > source-data.zip
+printf '%s  %s\n' a9be1b297d4945aae3b4d0c3d1734ac8ec4788da2e4bed8d43cd380e4783fd2b source-data.zip | sha256sum -c -
+python tools/compare_msn2_response_models.py source-data.zip > runs/paper1-review/msn2-models.json
+python tools/msn2_resampling_check.py source-data.zip > runs/paper1-review/msn2-resampling.json
+python tools/compare_ribosome_stage_information.py > runs/paper1-review/ribosome-stages.json
+python tools/plot_ribosome_figure9c.py --manuscript-style --outdir runs/paper1-review
+python tools/plot_msn2_figure4.py --output runs/paper1-review/figure_4.png
+python tools/plot_tcr_figure7.py runs/paper1-review/figure_7.png
+```
+
+The model comparison reports condition-withholding log losses and the focal contrast. The resampling program reports the compatible endpoints, paired value and model-score contrasts using 2,000 draws with seed 20261129 by default. The ribosome program uses the UUC initiation-complex rates and acceptance ranges specified above. It reports initial-only, final-only and incremental information, and the endpoint-equivalent witnesses. The Figure 9C renderer uses those same calculations. Figure 4 uses the checked CSVs underlying Tables 1 and 2; Figure 7 plots the T cell reference calculation at all eight depths.

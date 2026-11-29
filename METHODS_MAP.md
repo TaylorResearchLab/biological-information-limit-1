@@ -26,3 +26,15 @@ Msn2 processing and count analysis use [msn2.py](src/bics/msn2.py). Exact classi
 ## Saved results
 
 [Artifacts](artifacts/) contains the figures, full precision CSV tables and supporting results. Generate a separate copy with `python generate_artifacts.py --out runs/my_artifacts`. Every figure reads calculated CSVs. Parameters and source identities accompany each run.
+
+## Paper 1 review analyses and figures
+
+| Manuscript result | Program and inputs |
+| --- | --- |
+| Yeast model scores and focal contrast | `tools/compare_msn2_response_models.py`, nested eLife Supplementary File 1 |
+| Yeast cell-resampling sensitivity | `tools/msn2_resampling_check.py`, same archive; 2,000 draws, seed 20261129 |
+| Figure 4 | `tools/plot_msn2_figure4.py`, Tables 1 and 2 CSVs in `artifacts/03_msn2_reporters/` |
+| Figure 7 | `tools/plot_tcr_figure7.py`, all eight depths of the equal-input reference calculation |
+| Ribosome stage-information results and Figure 9C | `tools/compare_ribosome_stage_information.py` and `tools/plot_ribosome_figure9c.py`, Zaher and Green (2010), Table 1, UUC initiation complexes |
+
+See [Reproducing the paper](docs/REPRODUCING.md#reproducing-the-response-model-and-stage-resolved-comparisons) for invocations and output paths.
