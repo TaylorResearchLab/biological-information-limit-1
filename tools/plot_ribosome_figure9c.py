@@ -16,6 +16,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter, MultipleLocator
+from matplotlib.transforms import Bbox
 
 from compare_ribosome_stage_information import DATA, analyze
 
@@ -78,16 +79,13 @@ def render(outdir, manuscript_style=False):
         figure_text(.12, .94, "Information from the ribosomal selection readouts",
                     fontsize=10.5 if manuscript_style else 13,
                     weight="normal" if manuscript_style else "bold", va="top")
-        figure_text(.12, .86, "How well the readouts distinguish cognate from near-cognate tRNA",
-                    fontsize=9.5, va="top", color="#394D60")
         figure_text(.51, .125, "Information about tRNA identity (bits per codon-recognition encounter)",
                     ha="center", fontsize=9.5)
-        figure_text(.02, .041, "Extra information is the gain beyond knowing whether the tRNA passed initial selection.",
-                    fontsize=8.3, color="#394D60")
-        fig.savefig(outdir / "BICS-Figure-9C.pdf", metadata={
+        bounds = Bbox.from_extents(0, .19, width, 3.03 if manuscript_style else 3.38)
+        fig.savefig(outdir / "BICS-Figure-9C.pdf", bbox_inches=bounds, metadata={
             "Title": "BICS Figure 9C | Information from ribosomal selection readouts"
         })
-        fig.savefig(outdir / "BICS-Figure-9C.png", dpi=450)
+        fig.savefig(outdir / "BICS-Figure-9C.png", bbox_inches=bounds, dpi=450)
         plt.close(fig)
 
 
