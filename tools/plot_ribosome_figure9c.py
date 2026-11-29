@@ -20,7 +20,7 @@ from matplotlib.ticker import FuncFormatter, MultipleLocator
 from compare_ribosome_stage_information import DATA, analyze
 
 
-def render(outdir):
+def render(outdir, manuscript_style=False):
     values = {name: analyze(*inputs) for name, inputs in DATA.items()}
     outdir.mkdir(parents=True, exist_ok=True)
 
@@ -35,7 +35,7 @@ def render(outdir):
         content_width = 6.8
         width = content_width + 12 / 72
         scale = content_width / width
-        fig = plt.figure(figsize=(width, 3.45), facecolor="white")
+        fig = plt.figure(figsize=(width, 3.10 if manuscript_style else 3.45), facecolor="white")
         ax = fig.add_axes([.225 * scale, .265, .57 * scale, .48])
         ax.set(xlim=(0, 1), ylim=(.13, 4.78), yticks=[])
         ax.xaxis.set_major_locator(MultipleLocator(.2))
@@ -74,9 +74,10 @@ def render(outdir):
                 row_text(1.36, y, f"{lo:.3f}–{hi:.3f}", ha="right", fontsize=9.5,
                          color=color)
 
-        figure_text(.025, .94, "C", fontsize=15, weight="bold", va="top")
+        figure_text(.025, .94, "C", fontsize=10.5 if manuscript_style else 15, weight="bold", va="top")
         figure_text(.12, .94, "Information from the ribosomal selection readouts",
-                    fontsize=13, weight="bold", va="top")
+                    fontsize=10.5 if manuscript_style else 13,
+                    weight="normal" if manuscript_style else "bold", va="top")
         figure_text(.12, .86, "How well the readouts distinguish cognate from near-cognate tRNA",
                     fontsize=9.5, va="top", color="#394D60")
         figure_text(.51, .125, "Information about tRNA identity (bits per codon-recognition encounter)",
@@ -93,8 +94,10 @@ def render(outdir):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--outdir", type=Path, default=Path("."))
+    parser.add_argument("--manuscript-style", action="store_true",
+                        help="Use compact spacing and match the label and title scale of panels A and B.")
     args = parser.parse_args()
-    render(args.outdir)
+    render(args.outdir, manuscript_style=args.manuscript_style)
 
 
 if __name__ == "__main__":
